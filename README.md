@@ -1,25 +1,27 @@
 # Portfolio
 
-A static portfolio site for website builds, changes and fixes. It has no build step and no dependencies.
+A dark, animated 3D portfolio. Thousands of glowing particles change shape as you scroll (sphere → `</>` → browser window → helix → galaxy) and move away from the cursor. Other effects: a loading screen, a custom cursor, magnetic buttons, cards that tilt in 3D, marquee strips that react to scroll speed, and text that scrambles into place.
 
 ## Update the content
+Everything you see lives in **`js/content.js`**: name, headline, services, projects, skills, contact details and the 3D model. Placeholders are marked `TODO`. Editing it needs no build step.
 
-Everything you see on the site lives in **`js/content.js`**: your name, contact details, services, projects, skills and testimonials. Placeholders are marked `TODO`.
+**Add a project:** put a screenshot in `assets/work/` (1600×1100 JPG/WebP), then copy a project block in `content.js`.
 
-To add a project:
-1. Put a screenshot in `assets/work/` (a 1600×1000 JPG or WebP works well).
-2. Copy one of the project blocks in `js/content.js` and fill it in, with `image: "assets/work/your-file.jpg"`.
+**Add your 3D model:** put the `.glb` in `assets/models/` and set `model.src`. The particles form your model's shape, then the real model fades in and plays its animation. Extra animation files go in `model.animations`. They must use the same skeleton, as Mixamo exports do. If there are two or more clips, a button lets visitors switch between them. Draco-compressed GLBs work too.
 
 ## Preview locally
+The page uses JavaScript modules, so it needs a local server; opening the file directly won't work:
+```
+npx serve .        # or: python3 -m http.server
+```
 
-Open `index.html` in a browser, or run `npx serve .` or `python3 -m http.server`.
+## Change the 3D effects
+The scene source is `src/scene.js`. After editing it, run:
+```
+npm install
+npm run build      # writes js/scene.bundle.js
+```
+Shape positions, scale and opacity per section are in the `LAYOUT` objects at the top of that file.
 
 ## Publish free on GitHub Pages
-
-Repo → Settings → Pages → Source: *Deploy from a branch* → pick the branch and `/ (root)`.
-The site then goes live at `https://saquelain.github.io/portfolio/`.
-
-## Contact form
-
-The form needs no backend. It opens the visitor's email app with their message filled in and addressed to `contact.email`.
-To receive messages directly instead, point the form at a service such as Formspree.
+Go to the repo's Settings → Pages → *Deploy from a branch* → choose the branch and `/ (root)`. The site then goes live at `https://saquelain.github.io/portfolio/`.

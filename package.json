@@ -1,0 +1,16 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/scene.js --bundle --minify --format=esm --target=es2020 --outfile=js/scene.bundle.js",
+    "dev": "npm run build -- --watch & npx serve ."
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/syne": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}

@@ -7,9 +7,12 @@
 window.SITE = {
   name: "Saquelain", // TODO: your full name
   role: "Web Developer",
-  tagline: "I build new websites, improve existing ones, and fix the ones that are broken.",
+  // Hero headline: one entry per line. Wrap a word in *stars* to outline it.
+  heroLines: ["I build,", "fix & *reshape*", "the web."],
+  intro: "New websites, changes to existing ones, and fixes for the ones that are broken. Fast, at a fixed price, built to make people stop scrolling.",
   location: "Remote · Worldwide", // TODO
-  availability: "Taking new projects", // shown as a green status pill; set to "" to hide
+  timezone: "Asia/Kolkata", // TODO: IANA zone, used for the live local clock
+  availability: "Available for new projects", // set to "" to hide
 
   contact: {
     email: "you@example.com", // TODO: the address clients should write to
@@ -18,45 +21,70 @@ window.SITE = {
     linkedin: "", // TODO optional
   },
 
+  /*
+   * 3D MODEL (optional). Put your .glb in assets/models/ and set src.
+   * The hero will build it out of particles, then fade in the real animated model.
+   *   animations – extra .glb files whose animation clips should be added (same skeleton)
+   *   clip       – name of the clip to play first ("" = first clip)
+   *   scale / rotationY (radians) / offsetY – fine-tune placement
+   */
+  model: {
+    src: "", // e.g. "assets/models/me.glb"
+    animations: [], // e.g. ["assets/models/wave.glb", "assets/models/idle.glb"]
+    clip: "",
+    scale: 1,
+    rotationY: 0,
+    offsetY: 0,
+  },
+
+  theme: {
+    particles: ["#6d4aff", "#22d3ee", "#d4ff3a"], // low, high, sparkle colours
+  },
+
   services: [
     {
-      title: "New websites",
+      title: "Build",
+      lead: "New websites from scratch",
       body: "Business sites, landing pages, portfolios and online stores. Built to load fast, work on phones and be easy for you to update.",
-      points: ["Responsive design", "SEO basics set up", "Hosting and domain setup"],
+      points: ["Responsive design", "SEO basics", "Hosting & domain setup"],
     },
     {
-      title: "Changes to your site",
+      title: "Modify",
+      lead: "Changes to the site you have",
       body: "New pages, a redesign, new features, or moving to a better platform, without breaking what already works.",
-      points: ["Redesigns and refreshes", "New features and integrations", "Speed improvements"],
+      points: ["Redesigns", "New features & integrations", "Speed improvements"],
     },
     {
-      title: "Bug fixes",
-      body: "Broken layout, a form that doesn't send, a slow or hacked site, or errors after an update. I find the cause and fix it.",
-      points: ["Layout and mobile issues", "Errors and broken forms", "Fixes often done the same day"],
+      title: "Fix",
+      lead: "Bugs, errors and broken layouts",
+      body: "A form that doesn't send, a layout that breaks on mobile, a slow or hacked site, errors after an update. I find the cause and fix it.",
+      points: ["Mobile & layout issues", "Errors & broken forms", "Often fixed the same day"],
     },
   ],
 
   /*
    * Your work. Copy a block to add a project. Fields:
-   *   title, category ("Build" | "Redesign" | "Fix"), summary,
-   *   image  – put a screenshot in assets/work/ and reference it here ("" = gradient placeholder)
+   *   title, category ("Build" | "Redesign" | "Fix"), year, summary,
+   *   image  – screenshot in assets/work/ ("" = animated placeholder)
    *   url    – live link ("" to hide), repo – source link ("" to hide)
    *   tags   – tech used, result – one line about the outcome (optional)
    */
   projects: [
     {
-      title: "Sample project: replace me",
+      title: "Sample project",
       category: "Build",
+      year: "2026",
       summary: "One or two sentences about what the client needed and what you built.",
       image: "",
       url: "",
       repo: "",
       tags: ["HTML", "CSS", "JavaScript"],
-      result: "e.g. Launched in 2 weeks; enquiries up 40%",
+      result: "Launched in 2 weeks",
     },
     {
-      title: "Sample redesign: replace me",
+      title: "Sample redesign",
       category: "Redesign",
+      year: "2026",
       summary: "What the old site looked like, what you changed, and why.",
       image: "",
       url: "",
@@ -65,26 +93,40 @@ window.SITE = {
       result: "",
     },
     {
-      title: "Sample fix: replace me",
+      title: "Sample fix",
       category: "Fix",
+      year: "2026",
       summary: "What was broken, how you found the cause and how you fixed it.",
       image: "",
       url: "",
       repo: "",
       tags: ["Debugging", "Performance"],
-      result: "e.g. Page load from 6s to 1.2s",
+      result: "Load time 6s → 1.2s",
+    },
+    {
+      title: "Sample store",
+      category: "Build",
+      year: "2025",
+      summary: "An online store with payments, product pages and an admin the owner can use.",
+      image: "",
+      url: "",
+      repo: "",
+      tags: ["Shopify", "Liquid"],
+      result: "",
     },
   ],
 
-  skills: ["HTML", "CSS", "JavaScript", "React", "WordPress", "Responsive design", "SEO basics", "Hosting & deployment"], // TODO
+  skills: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Three.js", "WordPress", "Shopify", "Responsive design", "SEO", "Performance", "Hosting"], // TODO
 
   process: [
-    { step: "Tell me what you need", body: "Send a message with your site link or idea. I reply within a day." },
-    { step: "Get a clear quote", body: "A fixed price and timeline before any work starts. No surprises." },
+    { step: "Tell me what you need", body: "Send your site link or idea. I reply within a day." },
+    { step: "Get a fixed quote", body: "A clear price and timeline before any work starts." },
     { step: "I build or fix it", body: "You see progress as I go and can ask for changes." },
-    { step: "Launch and support", body: "I put it live and stay around to help after launch." },
+    { step: "Launch & support", body: "I put it live and stay around to help after launch." },
   ],
 
-  // Add real quotes from clients here. Leave the list empty to hide the section.
+  // Real quotes from clients. Leave empty to hide the section.
   testimonials: [],
+
+  codeGlyph: "</>", // the shape the particles form in the services section
 };
