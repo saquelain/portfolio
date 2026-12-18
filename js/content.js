@@ -15,7 +15,7 @@ window.SITE = {
   availability: "Available for new projects", // set to "" to hide
 
   contact: {
-    email: "you@example.com", // TODO: the address clients should write to
+    email: "mokhtarsaquelain55@gmail.com",
     whatsapp: "", // TODO optional, digits only with country code, e.g. "919876543210"
     github: "https://github.com/saquelain",
     linkedin: "", // TODO optional
