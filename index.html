@@ -10,8 +10,8 @@
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#050507" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23050507'/><circle cx='16' cy='16' r='7' fill='%23d4ff3a'/></svg>" />
-  <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="modulepreload" href="js/scene.bundle.js" />
 </head>
@@ -65,8 +65,8 @@
     <section id="services" class="section services" data-scene="code" data-label="Services">
       <div class="stage"></div>
       <div class="col">
-        <p class="eyebrow mono" data-reveal>(01) What I do</p>
-        <h2 class="h2" data-reveal>Three ways I can help your website.</h2>
+        <p class="eyebrow" data-reveal>what I do</p>
+        <h2 class="h2" data-reveal>Three ways I can help your <em>website.</em></h2>
         <div class="svc-list" id="services-list"></div>
       </div>
     </section>
@@ -74,8 +74,8 @@
     <section id="work" class="section work" data-scene="browser" data-label="Work">
       <div class="work-head">
         <div>
-          <p class="eyebrow mono" data-reveal>(02) Selected work</p>
-          <h2 class="h2" data-reveal>Things I've built, changed and fixed.</h2>
+          <p class="eyebrow" data-reveal>selected work</p>
+          <h2 class="h2" data-reveal>Things I've built, shipped <em>&amp; fixed.</em></h2>
         </div>
         <div class="filters mono" id="filters" role="tablist" data-reveal></div>
       </div>
@@ -84,11 +84,11 @@
 
     <section id="process" class="section process" data-scene="helix" data-label="Process">
       <div class="col">
-        <p class="eyebrow mono" data-reveal>(03) How it works</p>
-        <h2 class="h2" data-reveal>From first message to launch, in four steps.</h2>
+        <p class="eyebrow" data-reveal>how it works</p>
+        <h2 class="h2" data-reveal>From first message to launch in <em>four steps.</em></h2>
         <ol class="steps" id="process-list"></ol>
         <div id="testimonials" hidden>
-          <p class="eyebrow mono">Kind words</p>
+          <p class="eyebrow">kind words</p>
           <div class="quotes" id="testimonial-list"></div>
         </div>
       </div>
@@ -98,7 +98,7 @@
     <div class="marquee marquee-alt" aria-hidden="true"><div class="marquee-track" id="skills-marquee"></div></div>
 
     <section id="contact" class="section contact" data-scene="galaxy" data-label="Contact">
-      <p class="eyebrow mono" data-reveal>(04) Contact</p>
+      <p class="eyebrow" data-reveal>contact</p>
       <h2 class="mega" data-reveal><span>Let's make</span><span>it <em>happen.</em></span></h2>
       <p class="contact-sub" data-reveal>Send your site link or a short description. I'll reply within 24 hours with a fixed quote.</p>
       <form id="contact-form" class="form" data-reveal>
@@ -121,7 +121,7 @@
 
   <footer class="footer mono">
     <span>© <span id="year"></span> <span data-bind="name"></span></span>
-    <span>Built by hand with Three.js</span>
+    <span>Designed &amp; built by me · Three.js + GLSL</span>
     <a href="#top" class="link">Back to top ↑</a>
   </footer>
 

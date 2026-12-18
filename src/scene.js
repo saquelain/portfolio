@@ -73,7 +73,7 @@ function textShape(text) {
   g.fillStyle = "#fff";
   g.textAlign = "center";
   g.textBaseline = "middle";
-  g.font = `700 230px "JetBrains Mono", ui-monospace, monospace`;
+  g.font = `700 230px "Martian Mono", ui-monospace, monospace`;
   g.fillText(text, W / 2, H / 2 + 10);
   const data = g.getImageData(0, 0, W, H).data;
   const px = [];
