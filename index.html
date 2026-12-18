@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Web Developer: website builds, changes and fixes</title>
+  <meta name="description" content="Freelance web developer. New websites, changes to existing sites, and bug fixes, done quickly and at a fixed price." />
+  <meta property="og:title" content="Web Developer: website builds, changes and fixes" />
+  <meta property="og:description" content="New websites, changes to existing sites, and bug fixes, done quickly and at a fixed price." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='%23fff' font-family='monospace'>&lt;/&gt;</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand" data-bind="name"></a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#contact" class="btn btn-small">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="status" id="status"></p>
+      <h1><span data-bind="role"></span>.<br /><span class="muted" data-bind="tagline"></span></h1>
+      <div class="hero-cta">
+        <a href="#contact" class="btn">Start a project</a>
+        <a href="#work" class="btn btn-ghost">See my work</a>
+      </div>
+      <p class="loc" data-bind="location"></p>
+    </section>
+
+    <section id="services" class="wrap section">
+      <h2>What I can do for you</h2>
+      <div class="grid-3" id="services-list"></div>
+    </section>
+
+    <section id="work" class="wrap section">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <div class="filters" id="filters" role="tablist"></div>
+      </div>
+      <div class="grid-work" id="work-list"></div>
+    </section>
+
+    <section id="process" class="wrap section">
+      <h2>How it works</h2>
+      <ol class="process" id="process-list"></ol>
+    </section>
+
+    <section id="testimonials" class="wrap section" hidden>
+      <h2>What clients say</h2>
+      <div class="grid-3" id="testimonial-list"></div>
+    </section>
+
+    <section class="wrap section">
+      <h2>Tools I use</h2>
+      <ul class="chips" id="skills-list"></ul>
+    </section>
+
+    <section id="contact" class="wrap section contact">
+      <h2>Need a website built, changed or fixed?</h2>
+      <p class="muted">Send me your site link or a short description. I'll reply within 24 hours with a fixed quote.</p>
+      <form id="contact-form" class="form">
+        <label>Your name<input name="name" required autocomplete="name" /></label>
+        <label>Your email<input name="email" type="email" required autocomplete="email" /></label>
+        <label>What do you need?
+          <select name="type">
+            <option>A new website</option>
+            <option>Changes to my website</option>
+            <option>A fix for my website</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Website link (if you have one)<input name="site" type="url" placeholder="https://" /></label>
+        <label class="full">Details<textarea name="details" rows="5" required></textarea></label>
+        <button class="btn full" type="submit">Send message</button>
+      </form>
+      <div class="contact-links" id="contact-links"></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>© <span id="year"></span> <span data-bind="name"></span></span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
