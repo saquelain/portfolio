@@ -256,19 +256,19 @@ window.SITE = {
    */
   experience: [
     {
-      company: "Ezeepay · MJ Digital Services",
-      role: "", // TODO: job title
-      period: "", // TODO: e.g. "Mar 2026 – Present"
+      company: "MJ Digital Services Pvt. Ltd.",
+      role: "Full-Stack Developer",
+      period: "Jun 2026 – Present",
       place: "",
       points: [
-        "Built the Ezeepay and Cashlo websites with their admin panels, CMS and backends.",
+        "Built the websites, admin panels, CMS and backends for the group's fintech products, Ezeepay and Cashlo.",
         "Built the company's support CRM: tickets across three products, a WhatsApp inbox, email review, call logs with telephony, SLA timers and an audit log.",
       ],
     },
     {
       company: "SkillSnap Learning",
-      role: "", // TODO: job title
-      period: "", // TODO: e.g. "Jan 2026 – Mar 2026"
+      role: "Full-Stack Developer",
+      period: "Dec 2025 – May 2026",
       place: "",
       points: [
         "Built the public website and a full admin CRM with multi-role login, lead management and an LMS for live classes.",
@@ -277,7 +277,7 @@ window.SITE = {
     {
       company: "Wishfin",
       role: "Software Developer",
-      period: "", // TODO: "May 2024 – <month you left>"
+      period: "May 2024 – Dec 2025",
       place: "Noida, India",
       points: [
         "Built a lead management system with WhatsApp/SMS and real-time call tracking, handling 10,000+ leads a day across 1,000+ agents.",
