@@ -181,6 +181,26 @@ main, .nav, .footer, .hud { position: relative; z-index: 2; }
 .card-links a { color: var(--fg); }
 .card-links a:hover { color: var(--accent); }
 
+/* experience */
+.xp { display: grid; grid-template-columns: 2.2fr 1fr; gap: 56px; margin-top: 48px; align-items: start; }
+.xp-list { list-style: none; margin: 0; padding: 0; }
+.xp-list > li { display: grid; grid-template-columns: 170px 1fr; gap: 8px 28px; padding: 30px 0; border-top: 1px solid var(--line); }
+.xp-when { font-size: 12px; color: var(--accent); padding-top: 9px; display: flex; flex-direction: column; gap: 6px; }
+.xp-when span { color: var(--muted); }
+.xp-body h3 { font: 700 clamp(24px, 2.6vw, 36px)/1.05 var(--display); letter-spacing: -0.025em; margin: 0; }
+.xp-body h3 a { color: inherit; }
+.xp-role { margin: 6px 0 0; font: italic 400 20px/1.2 var(--serif); color: var(--muted); }
+.xp-body ul { margin: 14px 0 0; padding: 0 0 0 18px; color: var(--muted); display: grid; gap: 8px; }
+.xp-body li::marker { color: var(--accent); }
+.xp-side { position: sticky; top: 110px; display: grid; gap: 14px; }
+.xp-stat { padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--glass); backdrop-filter: blur(10px); display: grid; gap: 4px; }
+.xp-stat b { font: 800 clamp(34px, 4vw, 52px)/1 var(--display); font-stretch: 75%; letter-spacing: -0.01em; }
+.xp-stat span { color: var(--muted); font-size: 14px; }
+.xp-edu b { font: 700 22px/1.15 var(--display); font-stretch: 100%; letter-spacing: -0.02em; margin-top: 4px; }
+.xp-edu .mono { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
+@media (max-width: 900px) { .xp { grid-template-columns: 1fr; } .xp-side { position: static; grid-template-columns: 1fr 1fr; } .xp-edu { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .xp-list > li { grid-template-columns: 1fr; } .xp-when { flex-direction: row; gap: 12px; padding-top: 0; } }
+
 /* process */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 72px 1fr; gap: 8px 16px; padding: 28px 0; border-top: 1px solid var(--line); position: relative; }

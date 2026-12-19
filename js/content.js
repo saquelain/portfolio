@@ -250,7 +250,70 @@ window.SITE = {
     },
   ],
 
-  skills: ["Next.js", "React", "TypeScript", "Tailwind", "GSAP", "Framer Motion", "Three.js", "Babylon.js", "Node.js", "PHP", "PostgreSQL", "MySQL", "Docker", "AWS", "SEO"],
+  /*
+   * EXPERIENCE, newest first. Fields: company, role, period, place, url (optional), points.
+   * Leave period or role "" to hide it.
+   */
+  experience: [
+    {
+      company: "Ezeepay · MJ Digital Services",
+      role: "", // TODO: job title
+      period: "", // TODO: e.g. "Mar 2026 – Present"
+      place: "",
+      points: [
+        "Built the Ezeepay and Cashlo websites with their admin panels, CMS and backends.",
+        "Built the company's support CRM: tickets across three products, a WhatsApp inbox, email review, call logs with telephony, SLA timers and an audit log.",
+      ],
+    },
+    {
+      company: "SkillSnap Learning",
+      role: "", // TODO: job title
+      period: "", // TODO: e.g. "Jan 2026 – Mar 2026"
+      place: "",
+      points: [
+        "Built the public website and a full admin CRM with multi-role login, lead management and an LMS for live classes.",
+      ],
+    },
+    {
+      company: "Wishfin",
+      role: "Software Developer",
+      period: "", // TODO: "May 2024 – <month you left>"
+      place: "Noida, India",
+      points: [
+        "Built a lead management system with WhatsApp/SMS and real-time call tracking, handling 10,000+ leads a day across 1,000+ agents.",
+        "Rewrote the lead-allocation SQL to run 99.8× faster, and added feature flags for zero-downtime releases.",
+        "Built the personal loan journey for Tata Capital and an MIS upload system for Finwizz (React + FastAPI).",
+      ],
+    },
+    {
+      company: "ITJOBXS",
+      role: "Software Developer",
+      period: "Jan 2023 – Mar 2024",
+      place: "Remote",
+      points: [
+        "Built and sped up responsive pages for itjobxs.com, added user verification, and cut fake bots and spam posts with detection rules and reCAPTCHA.",
+      ],
+    },
+    {
+      company: "nVipani Technology Solutions",
+      role: "SDE Intern",
+      period: "Apr 2022 – Nov 2022",
+      place: "Remote",
+      points: [
+        "Worked on Shopconnect, an e-commerce platform for brands: made the cart API 80% faster and added email-based login.",
+      ],
+    },
+  ],
+
+  // Shown beside the experience list. Leave empty to hide.
+  achievements: [
+    { value: "AIR 296", label: "Google Hash Code 2022" },
+    { value: "1414", label: "Peak Codeforces rating (Specialist)" },
+    { value: "700+", label: "Algorithm problems solved" },
+  ],
+  education: { degree: "B.Tech, Computer Science", school: "IIIT Kalyani", period: "2018 – 2022" },
+
+  skills: ["Next.js", "React", "TypeScript", "Node.js", "Express", "Python", "FastAPI", "Tailwind", "GSAP", "Framer Motion", "Three.js", "Babylon.js", "Kotlin", "Jetpack Compose", "WebRTC", "Socket.io", "PostgreSQL", "MySQL", "MongoDB", "PHP", "Docker", "AWS", "SEO"],
 
   process: [
     { step: "Tell me what you need", body: "Send your site link or idea. I reply within a day." },

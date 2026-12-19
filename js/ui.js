@@ -82,6 +82,25 @@ if (S.testimonials?.length) {
     .map((t) => `<blockquote><p>“${esc(t.quote)}”</p><footer>${esc(t.name)}${t.company ? `, ${esc(t.company)}` : ""}</footer></blockquote>`).join("");
 }
 
+/* ───── experience ───── */
+if (S.experience?.length) {
+  $("#xp-list").innerHTML = S.experience.map((x, i) => `
+    <li data-reveal style="--d:${i * 0.06}s">
+      <div class="xp-when mono">${esc(x.period || "")}${x.place ? `<span>${esc(x.place)}</span>` : ""}</div>
+      <div class="xp-body">
+        <h3>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener" class="link">${esc(x.company)}</a>` : esc(x.company)}</h3>
+        ${x.role ? `<p class="xp-role">${esc(x.role)}</p>` : ""}
+        <ul>${(x.points || []).map((pt) => `<li>${esc(pt)}</li>`).join("")}</ul>
+      </div>
+    </li>`).join("");
+  const ed = S.education;
+  $("#xp-side").innerHTML = (S.achievements || []).map((a) => `<div class="xp-stat" data-reveal><b>${esc(a.value)}</b><span>${esc(a.label)}</span></div>`).join("")
+    + (ed ? `<div class="xp-stat xp-edu" data-reveal><span class="mono">education</span><b>${esc(ed.degree)}</b><span>${esc(ed.school)}${ed.period ? ` · ${esc(ed.period)}` : ""}</span></div>` : "");
+} else {
+  $("#experience").remove();
+  document.querySelector('a[href="#experience"]')?.remove();
+}
+
 const words = ["Websites", "Redesigns", "Bug fixes", "Landing pages", "Online stores", "Speed", "SEO"];
 const fill = (el, items) => { const html = items.map((w) => `<span>${esc(w)}</span>`).join(""); el.innerHTML = html.repeat(4); };
 fill($("#marquee"), words);
