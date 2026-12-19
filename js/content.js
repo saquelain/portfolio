@@ -139,6 +139,17 @@ window.SITE = {
       result: "",
     },
     {
+      title: "CoWatch for Chrome",
+      category: "Browser extension",
+      year: "2026",
+      summary: "The laptop version: a Chrome and Brave extension for watching Netflix together. Each laptop plays its own copy, CoWatch keeps play, pause and seek in sync, and a peer-to-peer video call sits beside the movie as a sidebar, a floating window or a camera strip.",
+      image: "assets/work/cowatch-extension.webp",
+      url: "",
+      repo: "https://github.com/saquelain/cowatch/tree/claude/serene-galileo-n73mpo/chrome-extension",
+      tags: ["Chrome extension", "Manifest V3", "WebRTC", "PeerJS"],
+      result: "",
+    },
+    {
       title: "SaveJar",
       category: "Mobile app",
       year: "2026",
