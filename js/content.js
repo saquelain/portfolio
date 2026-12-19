@@ -70,6 +70,7 @@ window.SITE = {
    *            plays silently on a loop, with image as its poster frame
    *   url    – live link ("" to hide), repo – source link ("" to hide)
    *   tags   – tech used, result – one line about the outcome (optional)
+   *   badge  – optional label on the image, e.g. "Coming soon"
    */
   projects: [
     {
@@ -150,17 +151,6 @@ window.SITE = {
       result: "",
     },
     {
-      title: "Tactical FPS",
-      category: "3D & Games",
-      year: "2026",
-      summary: "A 5v5 tactical shooter that runs in the browser, with original characters, real-time multiplayer and an authoritative game server.",
-      image: "",
-      url: "",
-      repo: "",
-      tags: ["Babylon.js", "React", "TypeScript", "Colyseus"],
-      result: "",
-    },
-    {
       title: "MJ Digital Services",
       category: "Website",
       year: "2026",
@@ -213,6 +203,18 @@ window.SITE = {
       url: "https://homy-website-theta.vercel.app",
       repo: "",
       tags: ["Next.js", "Scroll animation", "Responsive"],
+      result: "",
+    },
+    {
+      title: "Tactical FPS",
+      category: "3D & Games",
+      year: "2026",
+      badge: "Coming soon",
+      summary: "In the works: a 5v5 tactical shooter that runs in the browser, with original characters, real-time multiplayer and an authoritative game server.",
+      image: "",
+      url: "",
+      repo: "",
+      tags: ["Babylon.js", "React", "TypeScript", "Colyseus"],
       result: "",
     },
   ],
