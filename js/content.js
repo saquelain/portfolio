@@ -206,6 +206,17 @@ window.SITE = {
       result: "",
     },
     {
+      title: "Spartan",
+      category: "Website",
+      year: "2026",
+      summary: "Landing page concept for an AI agency: a cinematic full-screen hero, scroll-driven sections and smooth scrolling throughout.",
+      image: "assets/work/spartan.webp",
+      url: "https://spartan-ai-agency.vercel.app",
+      repo: "",
+      tags: ["Next.js", "GSAP", "Lenis", "Tailwind"],
+      result: "",
+    },
+    {
       title: "Tactical FPS",
       category: "3D & Games",
       year: "2026",
