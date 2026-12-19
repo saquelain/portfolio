@@ -11,6 +11,14 @@ document.body.classList.add("loading");
 $$("[data-bind]").forEach((el) => (el.textContent = S[el.dataset.bind] ?? ""));
 document.title = `${S.name}: ${S.role}. Websites built, fixed & reshaped`;
 $("#status").textContent = S.availability || "";
+// Header monogram: first letters of the first and last name, e.g. "SM".
+{
+  const parts = (S.name || "").trim().split(/\s+/).filter(Boolean);
+  const mark = $(".brand-mark");
+  if (mark && parts.length) mark.innerHTML = `${esc(parts[0][0].toUpperCase())}${parts.length > 1 ? `<i>${esc(parts.at(-1)[0].toUpperCase())}</i>` : ""}`;
+  if (mark) mark.classList.toggle("is-available", !!S.availability);
+  if (mark && S.availability) mark.parentElement.title = S.availability;
+}
 $("#year").textContent = new Date().getFullYear();
 
 $("#hero-title").innerHTML = S.heroLines
