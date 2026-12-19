@@ -7,6 +7,8 @@ Everything you see lives in **`js/content.js`**: name, headline, services, proje
 
 **Add a project:** put a screenshot in `assets/work/` (1600×1100 JPG/WebP), then copy a project block in `content.js`.
 
+**Add a video to a project:** put a short screen recording in `assets/work/` (MP4 or WebM, about 10 seconds, muted, under 4 MB) and set `video` on the project. It plays silently on a loop in the card, with `image` as the frame shown while it loads. Good for apps and browser extensions, where motion shows the idea faster than a still.
+
 **Add your 3D model:** put the `.glb` in `assets/models/` and set `model.src`. The particles form your model's shape, then the real model fades in and plays its animation. Extra animation files go in `model.animations`. They must use the same skeleton, as Mixamo exports do. If there are two or more clips, a button lets visitors switch between them. Draco-compressed GLBs work too.
 
 ## Preview locally

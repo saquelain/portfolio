@@ -66,6 +66,8 @@ window.SITE = {
    * Your work. Copy a block to add a project. Fields:
    *   title, category (any label; becomes a filter), year, summary,
    *   image  – screenshot in assets/work/ ("" = animated placeholder)
+   *   video  – optional short clip in assets/work/ (mp4/webm, muted, ~10 s, under 4 MB);
+   *            plays silently on a loop, with image as its poster frame
    *   url    – live link ("" to hide), repo – source link ("" to hide)
    *   tags   – tech used, result – one line about the outcome (optional)
    */
@@ -112,6 +114,50 @@ window.SITE = {
       url: "https://zoki.in",
       repo: "",
       tags: ["Next.js", "Tailwind v4", "SEO"],
+      result: "",
+    },
+    {
+      title: "RideComm",
+      category: "Mobile app",
+      year: "2026",
+      summary: "Group intercom for bike riders: join a ride with a 6-letter code and talk through your helmet headset over mobile data. Wind-noise filter, shared music, quick votes, a live group map and SOS alerts.",
+      image: "assets/work/ridecomm.webp",
+      url: "",
+      repo: "https://github.com/saquelain/intercomm-app",
+      tags: ["Kotlin", "Jetpack Compose", "LiveKit", "WebRTC"],
+      result: "",
+    },
+    {
+      title: "CoWatch",
+      category: "Mobile app",
+      year: "2026",
+      summary: "Watch a movie with your partner when you're apart. Pair with a one-time code, and play, pause and seek stay in sync on both phones, with a video call, chat and emoji reactions on top. Phone to phone, no backend.",
+      image: "assets/work/cowatch.webp",
+      url: "",
+      repo: "https://github.com/saquelain/cowatch",
+      tags: ["Kotlin", "Jetpack Compose", "WebRTC", "ExoPlayer"],
+      result: "",
+    },
+    {
+      title: "SaveJar",
+      category: "Mobile app",
+      year: "2026",
+      summary: "Save towards the things you want, one jar per goal. Pick any schedule, get reminders when a payment is due, and move the money into your own savings account through UPI.",
+      image: "assets/work/savejar.webp",
+      url: "",
+      repo: "https://github.com/saquelain/savejar",
+      tags: ["Kotlin", "Jetpack Compose", "UPI", "Material 3"],
+      result: "",
+    },
+    {
+      title: "CuteKind",
+      category: "Mobile app",
+      year: "2026",
+      summary: "A home-screen widget for long-distance couples: one draws, and the drawing appears on the other's phone within seconds, next to a daily question. End-to-end encrypted, no account needed.",
+      image: "assets/work/cutekind.webp",
+      url: "",
+      repo: "https://github.com/saquelain/cutekind",
+      tags: ["Kotlin", "Jetpack Compose", "Widgets", "AES-256"],
       result: "",
     },
     {
@@ -167,6 +213,17 @@ window.SITE = {
       url: "",
       repo: "",
       tags: ["Next.js", "GSAP", "ScrollTrigger"],
+      result: "",
+    },
+    {
+      title: "Homy",
+      category: "Website",
+      year: "2026",
+      summary: "Real-estate landing page with a full-bleed hero, property showcases and scroll-driven reveals.",
+      image: "assets/work/homy.webp",
+      url: "https://homy-website-theta.vercel.app",
+      repo: "",
+      tags: ["Next.js", "Scroll animation", "Responsive"],
       result: "",
     },
     {

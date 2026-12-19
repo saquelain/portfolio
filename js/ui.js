@@ -53,7 +53,7 @@ function renderWork() {
         <div class="card-inner">
           <div class="card-media">
             <span class="card-cat mono">${esc(p.category)}</span>
-            ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" />` : `<div class="ph" data-initial="${esc(p.title.trim()[0] || "•")}" style="--c1:${c1}55;--c2:${c2}44"></div>`}
+            ${p.video ? `<video src="${esc(p.video)}"${p.image ? ` poster="${esc(p.image)}"` : ""} muted autoplay loop playsinline preload="metadata" aria-label="${esc(p.title)}"></video>` : p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" />` : `<div class="ph" data-initial="${esc(p.title.trim()[0] || "•")}" style="--c1:${c1}55;--c2:${c2}44"></div>`}
             <div class="glare"></div>
           </div>
           <div class="card-body">
