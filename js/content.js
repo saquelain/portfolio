@@ -5,20 +5,20 @@
  * ─────────────────────────────────────────────────────────────
  */
 window.SITE = {
-  name: "Saquelain", // TODO: your full name
+  name: "Saquelain Mokhtar",
   role: "Web Developer",
   // Hero headline: one entry per line. Wrap a word in *stars* to outline it.
   heroLines: ["I build,", "fix & *reshape*", "the web."],
   intro: "New websites, changes to existing ones, and fixes for the ones that are broken. Fast, at a fixed price, built to make people stop scrolling.",
-  location: "Remote · Worldwide", // TODO
-  timezone: "Asia/Kolkata", // TODO: IANA zone, used for the live local clock
+  location: "Remote · Worldwide",
+  timezone: "Asia/Kolkata", // IANA zone, used for the live local clock
   availability: "Available for new projects", // set to "" to hide
 
   contact: {
-    email: "you@example.com", // TODO: the address clients should write to
-    whatsapp: "", // TODO optional, digits only with country code, e.g. "919876543210"
+    email: "mokhtarsaquelain55@gmail.com",
+    whatsapp: "916287007619", // digits only, with country code
     github: "https://github.com/saquelain",
-    linkedin: "", // TODO optional
+    linkedin: "https://www.linkedin.com/in/saquelain-mokhtar-5354751ba/",
   },
 
   /*
@@ -87,7 +87,7 @@ window.SITE = {
       year: "2026",
       summary: "Marketing site for a fintech serving the new digital Bharat: AEPS, money transfer and 60+ services, with smooth-scroll motion throughout. Also built its admin panel and backend.",
       image: "",
-      url: "", // TODO: live link
+      url: "https://ezeepay.app",
       repo: "",
       tags: ["Next.js", "GSAP", "Lenis", "Node.js"],
       result: "",
@@ -98,7 +98,7 @@ window.SITE = {
       year: "2026",
       summary: "India's UPI CashPoint network, where shops turn into cash points and earn every day. Built the full product: website, CMS, admin and backend.",
       image: "",
-      url: "", // TODO: live link
+      url: "https://cashlo.app",
       repo: "",
       tags: ["Next.js", "GSAP", "Framer Motion", "Lenis"],
       result: "",
@@ -131,7 +131,7 @@ window.SITE = {
       year: "2026",
       summary: "Company website for a tech services firm, with a CMS and admin so the team can update content themselves.",
       image: "",
-      url: "", // TODO: live link
+      url: "https://www.mjdigitalservices.com",
       repo: "",
       tags: ["Next.js", "GSAP", "CMS"],
       result: "",
@@ -153,7 +153,7 @@ window.SITE = {
       year: "2026",
       summary: "College website with an admin panel for managing content, backed by a PHP API.",
       image: "",
-      url: "", // TODO: live link
+      url: "https://mgmmckishanganj.in",
       repo: "",
       tags: ["Next.js", "PHP", "Admin panel"],
       result: "",
