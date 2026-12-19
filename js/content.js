@@ -79,7 +79,7 @@ window.SITE = {
       year: "2026",
       summary: "Online learning platform for Class 6–10 students: school academics plus coding, with live classes. Built the public site and a full admin CRM with multi-role login, lead management and an LMS.",
       image: "assets/work/skillsnap.webp",
-      url: "https://www.skillsnaplearning.com",
+      url: "https://skillsnap-rosy.vercel.app",
       repo: "",
       tags: ["Next.js", "Framer Motion", "Tailwind", "Admin CRM"],
       result: "",
