@@ -62,9 +62,10 @@ main, .nav, .footer, .hud { position: relative; z-index: 2; }
 
 /* ── nav / hud ── */
 .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 22px var(--pad); mix-blend-mode: difference; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font: 700 19px var(--display); letter-spacing: -0.02em; }
-.brand-mark { flex: none; display: inline-grid; place-items: center; box-sizing: border-box; width: 36px; height: 36px; border: 1.5px solid var(--fg); border-radius: 10px; font: 700 14px/1 var(--display); letter-spacing: -0.02em; transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease); }
-.brand:hover .brand-mark { background: var(--accent); border-color: var(--accent); color: #050507; }
+.brand { display: inline-flex; flex-direction: column; gap: 3px; line-height: 1.1; }
+.brand-name { font: 600 19px/1.1 var(--display); letter-spacing: -0.02em; }
+.brand-role { font-size: 13.5px; color: var(--muted); transition: color 0.3s; }
+.brand:hover .brand-role { color: var(--fg); }
 .nav nav { display: flex; gap: 28px; align-items: center; font-size: 14px; }
 .link { position: relative; }
 .link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.5s var(--ease); }

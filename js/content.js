@@ -6,7 +6,7 @@
  */
 window.SITE = {
   name: "Saquelain Mokhtar",
-  role: "Web Developer",
+  role: "Software Developer",
   // Hero headline: one entry per line. Wrap a word in *stars* to outline it.
   heroLines: ["I build,", "fix & *reshape*", "the web."],
   intro: "New websites, changes to existing ones, and fixes for the ones that are broken. Fast, at a fixed price, built to make people stop scrolling.",

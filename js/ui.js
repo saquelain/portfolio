@@ -11,9 +11,6 @@ document.body.classList.add("loading");
 $$("[data-bind]").forEach((el) => (el.textContent = S[el.dataset.bind] ?? ""));
 document.title = `${S.name}: ${S.role}. Websites built, fixed & reshaped`;
 $("#status").textContent = S.availability || "";
-// Header monogram: first letters of the first and last name, e.g. "SM".
-const initials = (S.name || "").trim().split(/\s+/).filter(Boolean);
-if (initials.length) $(".brand-mark").textContent = (initials[0][0] + (initials.length > 1 ? initials.at(-1)[0] : "")).toUpperCase();
 $("#year").textContent = new Date().getFullYear();
 
 $("#hero-title").innerHTML = S.heroLines
