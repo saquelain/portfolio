@@ -15,7 +15,7 @@ window.SITE = {
   availability: "Available for new projects", // set to "" to hide
 
   contact: {
-    email: "mokhtarsaquelain55@gmail.com",
+    email: "saquelain1502@gmail.com",
     whatsapp: "916287007619", // digits only, with country code
     github: "https://github.com/saquelain",
     linkedin: "https://www.linkedin.com/in/saquelain-mokhtar-5354751ba/",
