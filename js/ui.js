@@ -49,7 +49,7 @@ function renderWork() {
       const [c1, c2] = PALETTE[i % PALETTE.length];
       const link = p.url || p.repo;
       return `
-      <article class="card" data-cursor="${link ? "Visit" : "View"}" style="--d:${(i % 2) * 0.12}s">
+      <article class="card${link ? " is-link" : ""}" data-cursor="${link ? "Visit" : "View"}"${link ? ` data-href="${esc(link)}"` : ""} style="--d:${(i % 2) * 0.12}s">
         <div class="card-inner">
           <div class="card-media">
             <span class="card-cat mono">${esc(p.category)}</span>${p.badge ? `<span class="card-badge mono">${esc(p.badge)}</span>` : ""}
@@ -70,6 +70,12 @@ function renderWork() {
   bindCards();
   observe($$(".card"));
 }
+// The whole card opens its link (live site first, else code); links inside the card still work on their own.
+$("#work-list").addEventListener("click", (e) => {
+  if (e.target.closest("a")) return;
+  const card = e.target.closest(".card[data-href]");
+  if (card && !getSelection().toString()) window.open(card.dataset.href, "_blank", "noopener");
+});
 $("#filters").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-cat]");
   if (b) { active = b.dataset.cat; renderWork(); }
