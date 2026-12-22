@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brass in 3D: product viewer demo</title>
+<meta name="description" content="A phone-first 3D product viewer for brass and handicraft shops. Turn it with one finger, pinch to zoom, light the lamp, ring the bell." />
+<meta name="theme-color" content="#3a0a12" />
+<meta name="robots" content="noindex" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main>
+  <section class="stage" aria-label="3D product viewer">
+    <canvas id="view" tabindex="0" aria-label="Brass piece in 3D. Drag to turn, pinch or scroll to zoom, arrow keys to turn."></canvas>
+    <p class="note">Demo with sample products</p>
+    <button class="act" id="act"></button>
+    <p class="hint" id="hint">Turn it with one finger. Pinch to zoom.</p>
+    <div class="angles" role="group" aria-label="Jump to a view">
+      <button data-view="front">Front</button><button data-view="side">Side</button><button data-view="back">Back</button><button data-view="top">Top</button><button data-view="close">Close-up</button>
+    </div>
+  </section>
+  <section class="info">
+    <div class="tabs" id="tabs" role="group" aria-label="Choose a piece"></div>
+    <h1 id="name"></h1>
+    <p class="price"><strong id="price"></strong> <span id="size"></span></p>
+    <p id="desc"></p>
+    <h2>What a buyer gets</h2>
+    <ul>
+      <li>Every side of the piece, turned by hand on a phone</li>
+      <li>Zoom close enough to check the ring work and the finish</li>
+      <li id="weight">Loads fast on mobile data</li>
+    </ul>
+    <p class="by">Built by <a href="../../">Saquelain Mokhtar</a>. Want this for your own products? <a id="hire" href="#">Message me on WhatsApp</a>.</p>
+  </section>
+</main>
+<div class="bar"><span id="barname"></span><button id="cart">Add to cart</button><button id="buy" class="gold">Buy now</button></div>
+<p class="toast" id="toast" role="status"></p>
+<script src="../../js/content.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
