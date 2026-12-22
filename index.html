@@ -1,142 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Web Developer: website builds, changes and fixes</title>
-  <meta name="description" content="Freelance web developer. New websites, changes to existing sites and bug fixes, done fast at a fixed price." />
-  <meta property="og:title" content="Web Developer: website builds, changes and fixes" />
-  <meta property="og:description" content="New websites, changes to existing sites and bug fixes, done fast at a fixed price." />
-  <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#050507" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='1' y='1' width='30' height='30' rx='8' fill='%23050507' stroke='%23f2f1ec' stroke-width='2'/><text x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='13' fill='%23f2f1ec'>SM</text></svg>" />
-  <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="modulepreload" href="js/scene.bundle.js" />
-</head>
-<body>
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-count"><span id="loader-num">000</span><sup>%</sup></div>
-    <div class="loader-line"><i id="loader-bar"></i></div>
-    <div class="loader-meta"><span>Loading</span><span data-bind="name"></span></div>
-  </div>
-
-  <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"><i class="cursor-dot"></i><i class="cursor-ring"><span class="cursor-label"></span></i></div>
-  <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
-
-  <header class="nav">
-    <a href="#top" class="brand magnetic"><span class="brand-name" data-bind="name"></span><span class="brand-role" data-bind="role"></span></a>
-    <nav>
-      <a href="#services" class="link">Services</a>
-      <a href="#work" class="link">Work</a>
-      <a href="#experience" class="link">Experience</a>
-      <a href="#process" class="link">Process</a>
-      <a href="#contact" class="pill magnetic">Let's talk</a>
-    </nav>
-  </header>
-
-  <aside class="hud mono" aria-hidden="true">
-    <span id="hud-index">01</span><i></i><span id="hud-name">Intro</span>
-  </aside>
-
-  <main id="top">
-    <section class="hero" data-scene="sphere" data-label="Intro">
-      <div class="hero-meta mono" data-reveal>
-        <span class="status" id="status"></span>
-        <span data-bind="location"></span>
-        <span>Local time <b id="clock">--:--</b></span>
-      </div>
-      <h1 class="hero-title" id="hero-title"></h1>
-      <div class="hero-foot">
-        <p class="hero-intro" data-bind="intro" data-reveal></p>
-        <div class="hero-cta" data-reveal>
-          <a href="#contact" class="btn magnetic"><span>Start a project</span><b>→</b></a>
-          <a href="#work" class="btn btn-ghost magnetic"><span>See work</span></a>
-        </div>
-      </div>
-      <button class="clip-btn mono" id="clip-btn" hidden></button>
-      <div class="scroll-hint mono"><i></i>Scroll</div>
-    </section>
-
-    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
-
-    <section id="services" class="section services" data-scene="code" data-label="Services">
-      <div class="stage"></div>
-      <div class="col">
-        <p class="eyebrow" data-reveal>what I do</p>
-        <h2 class="h2" data-reveal>Three ways I can help your <em>website.</em></h2>
-        <div class="svc-list" id="services-list"></div>
-      </div>
-    </section>
-
-    <section id="work" class="section work" data-scene="browser" data-label="Work">
-      <div class="work-head">
-        <div>
-          <p class="eyebrow" data-reveal>selected work</p>
-          <h2 class="h2" data-reveal>Things I've built, shipped <em>&amp; fixed.</em></h2>
-        </div>
-        <div class="filters mono" id="filters" role="tablist" data-reveal></div>
-      </div>
-      <div class="work-grid" id="work-list"></div>
-    </section>
-
-    <section id="experience" class="section experience" data-label="Experience">
-      <p class="eyebrow" data-reveal>experience</p>
-      <h2 class="h2" data-reveal>Where I've <em>worked.</em></h2>
-      <div class="xp">
-        <ol class="xp-list" id="xp-list"></ol>
-        <aside class="xp-side" id="xp-side"></aside>
-      </div>
-    </section>
-
-    <section id="process" class="section process" data-scene="helix" data-label="Process">
-      <div class="col">
-        <p class="eyebrow" data-reveal>how it works</p>
-        <h2 class="h2" data-reveal>From first message to launch in <em>four steps.</em></h2>
-        <ol class="steps" id="process-list"></ol>
-        <div id="testimonials" hidden>
-          <p class="eyebrow">kind words</p>
-          <div class="quotes" id="testimonial-list"></div>
-        </div>
-      </div>
-      <div class="stage"></div>
-    </section>
-
-    <div class="marquee marquee-alt" aria-hidden="true"><div class="marquee-track" id="skills-marquee"></div></div>
-
-    <section id="contact" class="section contact" data-scene="galaxy" data-label="Contact">
-      <p class="eyebrow" data-reveal>contact</p>
-      <h2 class="mega" data-reveal><span>Let's make</span><span>it <em>happen.</em></span></h2>
-      <p class="contact-sub" data-reveal>Send your site link or a short description. I'll reply within 24 hours with a fixed quote.</p>
-      <form id="contact-form" class="form" data-reveal>
-        <label><span class="mono">Name</span><input name="name" required autocomplete="name" /></label>
-        <label><span class="mono">Email</span><input name="email" type="email" required autocomplete="email" /></label>
-        <fieldset class="full choices">
-          <legend class="mono">I need</legend>
-          <label><input type="radio" name="type" value="A new website" checked /><span>A new website</span></label>
-          <label><input type="radio" name="type" value="Changes to my website" /><span>Changes</span></label>
-          <label><input type="radio" name="type" value="A fix for my website" /><span>A fix</span></label>
-          <label><input type="radio" name="type" value="Something else" /><span>Something else</span></label>
-        </fieldset>
-        <label class="full"><span class="mono">Website link (optional)</span><input name="site" type="url" placeholder="https://" /></label>
-        <label class="full"><span class="mono">Details</span><textarea name="details" rows="4" required></textarea></label>
-        <button class="btn btn-big full magnetic" type="submit"><span>Send message</span><b>→</b></button>
-      </form>
-      <div class="contact-links mono" id="contact-links"></div>
-    </section>
-  </main>
-
-  <footer class="footer mono">
-    <span>© <span id="year"></span> <span data-bind="name"></span></span>
-    <span>Designed &amp; built by me · Three.js + GLSL</span>
-    <a href="#top" class="link">Back to top ↑</a>
-  </footer>
-
-  <script src="js/content.js"></script>
-  <script type="module" src="js/ui.js"></script>
-  <script type="module" src="js/scene.bundle.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#10443b" />
+    <title>Saquelain Mokhtar: websites built, fixed and reshaped</title>
+    <meta name="description" content="Software developer. New websites, changes to existing ones, and fixes for the ones that are broken. Fast, at a fixed price." />
+    <meta property="og:title" content="Saquelain Mokhtar: websites built, fixed and reshaped" />
+    <meta property="og:description" content="New websites, changes to existing ones, and fixes for the ones that are broken." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="./hero/homy-d.webp" media="(min-width: 768px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="./hero/homy-m.webp" media="(max-width: 767px)" fetchpriority="high" />
+    <script type="module" crossorigin src="./build/index-Ivs6dkj4.js"></script>
+    <link rel="stylesheet" crossorigin href="./build/index-C43NRgDz.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; color: #e9ede4">
+        Saquelain Mokhtar, software developer. This page needs JavaScript. Email
+        <a href="mailto:saquelain1502@gmail.com" style="color: #ffd23f">saquelain1502@gmail.com</a>.
+      </p>
+    </noscript>
+  </body>
 </html>

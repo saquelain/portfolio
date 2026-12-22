@@ -1,29 +1,21 @@
 # Portfolio
 
-A dark, animated 3D portfolio. Thousands of glowing particles change shape as you scroll (sphere → `</>` → browser window → helix → galaxy) and move away from the cursor. Other effects: a loading screen, a custom cursor, magnetic buttons, cards that tilt in 3D, marquee strips that react to scroll speed, and text that scrambles into place.
+My portfolio, live at https://saquelain.github.io/portfolio/. A broken website repairs itself as you scroll.
 
 ## Update the content
-Everything you see lives in **`js/content.js`**: name, headline, services, projects, skills, contact details and the 3D model. Placeholders are marked `TODO`. Editing it needs no build step.
+Every word lives in **`site/src/content.ts`**: services, projects, jobs, skills and contact details.
 
-**Add a project:** put a screenshot in `assets/work/` (1600×1100 JPG/WebP), then copy a project block in `content.js`.
+**Add a project:** put a screenshot in `site/public/work/` (1600×1100 WebP) or `site/public/work/small/` (800 px wide), then add a block to `featured` or `more` in `content.ts`.
 
-**Add a video to a project:** put a short screen recording in `assets/work/` (MP4 or WebM, about 10 seconds, muted, under 4 MB) and set `video` on the project. It plays silently on a loop in the card, with `image` as the frame shown while it loads. Good for apps and browser extensions, where motion shows the idea faster than a still.
-
-**Add your 3D model:** put the `.glb` in `assets/models/` and set `model.src`. The particles form your model's shape, then the real model fades in and plays its animation. Extra animation files go in `model.animations`. They must use the same skeleton, as Mixamo exports do. If there are two or more clips, a button lets visitors switch between them. Draco-compressed GLBs work too.
-
-## Preview locally
-The page uses JavaScript modules, so it needs a local server; opening the file directly won't work:
+## Preview and publish
 ```
-npx serve .        # or: python3 -m http.server
-```
-
-## Change the 3D effects
-The scene source is `src/scene.js`. After editing it, run:
-```
+cd site
 npm install
-npm run build      # writes js/scene.bundle.js
+npm run dev        # preview
+npm run build      # writes index.html, build/, hero/, work/ and favicon.svg to the repo root
 ```
-Shape positions, scale and opacity per section are in the `LAYOUT` objects at the top of that file.
+GitHub Pages serves the root of `main`, so commit the built files and push.
 
-## Publish free on GitHub Pages
-Go to the repo's Settings → Pages → *Deploy from a branch* → choose the branch and `/ (root)`. The site then goes live at `https://saquelain.github.io/portfolio/`.
+## Also here
+- `demos/`: standalone demos, each at `/portfolio/demos/<name>/`. `npm install && npm run build:brass` in the repo root rebuilds the brass one.
+- `css/`, `js/`, `src/scene.js`, `assets/`: the previous 3D portfolio, no longer loaded. Its last version is commit `9576450`.
