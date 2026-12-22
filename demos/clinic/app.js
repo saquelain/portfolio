@@ -36,7 +36,7 @@ document.addEventListener("click", (e) => {
 const box = $("#stage"), info = (name, note, price) => { $("#info-name").textContent = name; $("#info-note").textContent = note; $("#info-price").textContent = price; $("#bar-name").textContent = name; $("#bar-price").textContent = price; };
 const press = (i) => document.querySelectorAll("[data-treat]").forEach((b, n) => b.setAttribute("aria-pressed", n === i));
 let wanted = -1;
-function treat(i) { const [name, , price, note] = treatments[i]; wanted = i; press(i); info(name, note, price); $("#form").what.value = name; draw(); window.model3d?.treat(i); }
+function treat(i) { const [name, , price, note] = treatments[i]; wanted = i; press(i); info(name, note, price); $("#form").what.value = name; draw(); $("#stage").classList.add("used"); window.model3d?.treat(i); }
 $("#treats").onclick = (e) => { const b = e.target.closest("button"); if (b) { treat(+b.dataset.treat); b.scrollIntoView({ block: "nearest", inline: "center" }); } };
 box.addEventListener("ready", () => { if (wanted >= 0) window.model3d.treat(wanted); });
 box.addEventListener("part", ({ detail: part }) => {

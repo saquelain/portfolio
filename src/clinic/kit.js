@@ -5,7 +5,8 @@ export { THREE };
 export const { lerp, clamp, smoothstep } = THREE.MathUtils;
 export const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const ease = (from, to, speed, dt) => (calm ? to : lerp(from, to, 1 - Math.exp(-speed * dt)));
-export const mat = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.35, ...o });
+export const mat = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.36, ...o });
+export const metal = (color, roughness = 0.2) => new THREE.MeshPhysicalMaterial({ color, metalness: 1, roughness });
 export const mesh = (geo, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; return o; };
 export const group = (...kids) => { const g = new THREE.Group(); g.add(...kids.filter(Boolean)); return g; };
 // A soft box: e = 1 is an egg, smaller is squarer. `shape` can push the points around.

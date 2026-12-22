@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "esbuild src/scene.js --bundle --minify --format=esm --target=es2020 --outfile=js/scene.bundle.js",
-    "build:clinic": "node src/clinic.mjs && esbuild src/clinic/stage.js --bundle --minify --format=esm --target=es2020 --outfile=demos/clinic/stage.js",
+    "build:clinic": "node src/clinic/figure.mjs && node src/clinic.mjs && esbuild src/clinic/stage.js --bundle --minify --format=esm --target=es2020 --outfile=demos/clinic/stage.js",
     "build:brass": "esbuild src/brass.js --bundle --minify --format=esm --target=es2020 --outfile=demos/brass/app.js",
     "dev": "npm run build -- --watch & npx serve ."
   },
