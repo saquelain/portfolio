@@ -1,2 +1,5 @@
 node_modules/
 .DS_Store
+
+# Private: lead lists and message templates stay off this public repo.
+outreach/
