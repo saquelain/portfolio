@@ -6,19 +6,19 @@
 <title>Hajri Khata: demo</title>
 <meta name="description" content="Demo of an offline-first app for contractors: hajri, advance, malik ka hisaab and backup in simple Hinglish." />
 <meta name="robots" content="noindex" />
-<meta name="theme-color" content="#1c1a17" />
+<meta name="theme-color" content="#f5f6f4" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<header>
-  <div class="bar"><h1>Hajri Khata</h1><p id="net" role="status"></p></div>
-  <div class="sum" id="sum"></div>
-</header>
-<main id="main"></main>
+<header><h1><img src="icon-192.png" alt="" width="32" height="32" />Hajri Khata</h1><p id="net" role="status"></p></header>
 <nav id="nav" aria-label="Menu"></nav>
+<main>
+  <section class="hero" id="sum"></section>
+  <div id="main"></div>
+</main>
 <dialog id="dlg"><form method="dialog" id="form"></form></dialog>
 <p class="toast" id="toast" role="status"></p>
 <input type="file" id="file" accept="application/json,.json" hidden aria-label="Backup file" />
