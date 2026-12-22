@@ -18,19 +18,36 @@ const chips = (list, on, text) => list.map((v) => `<button type="button" data-v=
 function draw() {
   $("#days").innerHTML = chips(days, day, label); $("#times").innerHTML = chips(slots(day), time, at);
   const f = $("#form"), date = new Date(now().getTime() + day * 864e5).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
-  $("#msg").textContent = `New booking\n\nName: ${f.name.value.trim() || "Your name"}\nFor: ${f.what.value}\nWhen: ${label(day)}, ${date}, ${at(time)}\n\nPlease confirm.`;
+  $("#msg").textContent = `New booking\n\nName: ${f.name.value.trim() || "Your name"}\nFor: ${f.what.value}\n${f.where.value ? `Where: ${f.where.value}\n` : ""}When: ${label(day)}, ${date}, ${at(time)}\n\nPlease confirm.`;
 }
 const refocus = (box, v) => $(`${box} [data-v="${v}"]`).focus({ preventScroll: true });
 $("#days").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; day = +b.dataset.v; if (!slots(day).includes(time)) time = slots(day)[0]; draw(); refocus("#days", day); };
 $("#times").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; time = +b.dataset.v; draw(); refocus("#times", time); };
-$("#form").oninput = draw;
+$("#form").oninput = (e) => { draw(); if (e.target.name === "where") window.model3d?.where(e.target.value); };
 $("#form").onsubmit = (e) => { e.preventDefault(); say("On your website, this opens WhatsApp with the message ready to send."); };
 
 let timer; function say(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(timer); timer = setTimeout(() => el.classList.remove("on"), 3500); }
 document.addEventListener("click", (e) => {
   const s = e.target.closest("[data-say]"), p = e.target.closest("[data-pick]");
   if (s) say(s.dataset.say);
-  if (p) { $("#form").what.value = p.dataset.pick; draw(); $("#book").scrollIntoView(); }
+  if (p) { treat(treatments.findIndex(([n]) => n === p.dataset.pick)); $("#book").scrollIntoView(); }
 });
-new IntersectionObserver(([e]) => $(".bar").classList.toggle("on", !e.isIntersecting)).observe($(".acts"));
+// The 3D model: choosing a treatment plays it, tapping a part fills in "Where".
+const box = $("#stage"), info = (name, note, price) => { $("#info-name").textContent = name; $("#info-note").textContent = note; $("#info-price").textContent = price; $("#bar-name").textContent = name; $("#bar-price").textContent = price; };
+const press = (i) => document.querySelectorAll("[data-treat]").forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+let wanted = -1;
+function treat(i) { const [name, , price, note] = treatments[i]; wanted = i; press(i); info(name, note, price); $("#form").what.value = name; draw(); window.model3d?.treat(i); }
+$("#treats").onclick = (e) => { const b = e.target.closest("button"); if (b) { treat(+b.dataset.treat); b.scrollIntoView({ block: "nearest", inline: "center" }); } };
+box.addEventListener("ready", () => { if (wanted >= 0) window.model3d.treat(wanted); });
+box.addEventListener("part", ({ detail: part }) => {
+  wanted = -1; press(-1); const [name, , price, note] = treatments[0], f = $("#form"), known = [...f.where.options].some((o) => o.value === part);
+  $(".tag").textContent = part || ""; if (part) info(part, known ? `Start with: ${name.toLowerCase()}.` : layers[part], price); else info(name, note, price);
+  if (!known) $("#bar-name").textContent = name;
+  if (known || !part) f.where.value = part || ""; f.what.value = name; draw();
+});
+const layers = { "Top layer (epidermis)": "The part you see. It renews itself about once a month.", "Middle layer (dermis)": "Hair roots, blood vessels and collagen sit here.", "Fat layer": "Cushions the body and keeps it warm." };
+// The phone in the booking section leans towards the mouse, or with the scroll on a touch screen.
+const phone = $(".phone"), leanTo = (x, y) => { phone.style.setProperty("--px", x.toFixed(3)); phone.style.setProperty("--py", y.toFixed(3)); };
+addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") leanTo(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5); }, { passive: true });
+addEventListener("scroll", () => { if (matchMedia("(hover: none)").matches) { const b = phone.getBoundingClientRect(), k = Math.max(-0.5, Math.min(0.5, (b.top + b.height / 2) / innerHeight - 0.5)); leanTo(0.5 - k, k); } }, { passive: true });
 status(); draw(); setInterval(status, 60000);

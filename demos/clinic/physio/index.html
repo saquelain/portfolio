@@ -16,20 +16,24 @@
 <meta property="og:image:height" content="630" />
 <link rel="icon" href="../physio.webp" />
 <link rel="stylesheet" href="../style.css" />
-<style>:root { --bg: #e4c199; --ink: #33190c; --go: #b23a15; --gap: 14px; }</style>
+<style>:root { --bg: #e4c199; --ink: #33190c; --go: #b23a15; }</style>
 </head>
 <body>
-<p class="sample">Sample website, not a real clinic. <a href="https://wa.me/916287007619?text=Hi%20Saquelain%2C%20I%20saw%20the%20sample%20physiotherapy%20clinic%20website.%20I%20want%20one%20for%20my%20clinic.">Get one for your clinic</a></p>
+<p class="sample">Sample, not a real clinic. <a href="https://wa.me/916287007619?text=Hi%20Saquelain%2C%20I%20saw%20the%20sample%20physiotherapy%20clinic%20website.%20I%20want%20one%20for%20my%20clinic.">Get one for your clinic</a></p>
 <div class="hero">
-  <header><b>Seedha Physio</b><nav aria-label="Main"><a href="#prices">Treatments</a><a href="#visit">Timings</a><a href="#book">Book</a></nav></header>
+  <header><b>Seedha Physio</b><nav aria-label="Main"><a href="#prices">Treatments</a><a href="#visit">Timings</a><a href="#book">Book</a><button data-say="On your website, this button calls your clinic."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l1.500 4.500L8.500 9a12 12 0 0 0 6.500 6.500l1.500-2L21 15v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg>Call</button></nav></header>
   <div class="intro">
-    <div class="say">
-      <p class="open" id="open" role="status"></p>
-      <h1>Back pain?<br>Start here.</h1>
-      <p class="sub">Physiotherapy in Indirapuram, at the clinic or at your home. Book in 30 seconds and we confirm on WhatsApp.</p>
-      <p class="acts"><a class="btn" href="#book">Book a visit</a><button class="btn line" data-say="On your website, this button calls your clinic."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l1.500 4.500L8.500 9a12 12 0 0 0 6.500 6.500l1.500-2L21 15v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg>Call</button></p>
+    <div class="say"><p class="open" id="open" role="status"></p><h1>Back pain?<br>Start here.</h1><p class="sub">Tap where it hurts, or choose a treatment to watch it in 3D.</p></div>
+    <div class="stage" id="stage" data-kind="physio">
+      <img src="../physio.webp" width="1000" height="1000" alt="3D model of a person with coloured joints" />
+      <canvas tabindex="0" aria-label="3D model of a person with coloured joints. Use the left and right arrow keys to turn it."></canvas>
+      <p class="tag" hidden></p><p class="hint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-2.500 4-4.500 9-4.500s9 2 9 4.500-4 4.500-9 4.500M15 13.500l-3 3 3 3"/></svg>Drag to turn</p>
     </div>
-    <img src="../physio.webp" width="1000" height="1000" alt="A model of a spine with orange discs" />
+    <div class="pick">
+      <div class="chips" id="treats" role="group" aria-label="Treatments"><button data-treat="0" aria-pressed="false">First assessment</button><button data-treat="1" aria-pressed="false">Back and neck pain</button><button data-treat="2" aria-pressed="false">Knee and shoulder pain</button><button data-treat="3" aria-pressed="false">After surgery or fracture</button><button data-treat="4" aria-pressed="false">Sports injury</button><button data-treat="5" aria-pressed="false">Home visit</button></div>
+      <div class="info" aria-live="polite"><p><b id="info-name">First assessment</b><span id="info-note">We check how you move and look for the cause.</span></p><em id="info-price">₹500</em></div>
+      <a class="btn" href="#book">Book a visit</a>
+    </div>
   </div>
 </div>
 <main>
@@ -43,15 +47,16 @@
       <h2>Book a visit</h2>
       <label>Your name<input name="name" autocomplete="name" maxlength="40" placeholder="Your name" /></label>
       <label>Treatment<select name="what"><option>First assessment</option><option>Back and neck pain</option><option>Knee and shoulder pain</option><option>After surgery or fracture</option><option>Sports injury</option><option>Home visit</option></select></label>
+      <label>Where<select name="where"><option value="">Not sure</option><option>Neck</option><option>Upper back</option><option>Lower back</option><option>Left shoulder</option><option>Left elbow</option><option>Left wrist</option><option>Left hip</option><option>Left knee</option><option>Left ankle</option><option>Right shoulder</option><option>Right elbow</option><option>Right wrist</option><option>Right hip</option><option>Right knee</option><option>Right ankle</option></select></label>
       <fieldset><legend>Day</legend><div class="chips" id="days"></div></fieldset>
       <fieldset><legend>Time</legend><div class="chips" id="times"></div></fieldset>
       <button class="btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 19zM9 10.500c.5 2 2 3.500 4.500 4.500l1.300-1.300"/></svg>Send on WhatsApp</button>
     </form>
-    <div class="phone" aria-live="polite"><p class="cap">What the clinic receives</p><p class="msg" id="msg"></p></div>
+    <div class="device"><div class="phone" aria-live="polite"><p class="cap">What the clinic receives</p><p class="msg" id="msg"></p></div></div>
   </section>
   <section id="visit" class="visit">
     <div><h2>Timings</h2><table id="hours"></table></div>
-    <div><h2>Find us</h2><svg class="map" viewBox="0 0 480 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample map with a pin"><path class="park" d="M300 0h180v88H318zM0 168h128l22 82H0z"/><path class="road" d="M-10 128L490 104M214 -10l66 270M-10 40l235 -14M262 190l228 -8"/><path class="lane" d="M92 34l22 88M384 108l18 76M150 124l22 136"/><path class="pin" d="M240 52c-20 0-35 15-35 34 0 25 35 52 35 52s35-27 35-52c0-19-15-34-35-34z"/><circle cx="240" cy="87" r="12" fill="#fff"/></svg><p class="lead">Your clinic address and a landmark, Indirapuram, Ghaziabad.</p><button class="btn line" data-say="On your website, this opens your clinic in Google Maps.">Get directions</button></div>
+    <div><h2>Find us</h2><svg class="map" viewBox="0 0 480 270" role="img" aria-label="Sample map with the clinic marked"><path fill="#fff" d="M240.0,4.4L303.0,35.9L240.0,67.4L177.0,35.9z"/><path fill="color-mix(in srgb, var(--bg) 62%, white)" d="M177.0,35.9L240.0,67.4L240.0,101.0L177.0,69.5z"/><path fill="color-mix(in srgb, var(--bg) 88%, white)" d="M303.0,35.9L240.0,67.4L240.0,101.0L303.0,69.5z"/><path fill="#fff" d="M324.0,61.1L378.6,88.4L315.6,119.9L261.0,92.6z"/><path fill="color-mix(in srgb, var(--bg) 62%, white)" d="M261.0,92.6L315.6,119.9L315.6,138.8L261.0,111.5z"/><path fill="color-mix(in srgb, var(--bg) 88%, white)" d="M378.6,88.4L315.6,119.9L315.6,138.8L378.6,107.3z"/><path fill="#fff" d="M399.6,75.8L450.0,101.0L387.0,132.5L336.6,107.3z"/><path fill="color-mix(in srgb, var(--bg) 62%, white)" d="M336.6,107.3L387.0,132.5L387.0,174.5L336.6,149.3z"/><path fill="color-mix(in srgb, var(--bg) 88%, white)" d="M450.0,101.0L387.0,132.5L387.0,174.5L450.0,143.0z"/><path fill="#bcd9b4" d="M156.0,76.8L219.0,108.3L164.4,135.7L101.4,104.1z"/><path fill="#a3c69a" d="M101.4,104.1L164.4,135.7L164.4,138.8L101.4,107.3z"/><path fill="#94b88b" d="M219.0,108.3L164.4,135.7L164.4,138.8L219.0,111.5z"/><path fill="color-mix(in srgb, var(--go) 78%, white)" d="M240.0,90.5L294.6,117.8L240.0,145.1L185.4,117.8z"/><path fill="var(--go)" d="M185.4,117.8L240.0,145.1L240.0,176.6L185.4,149.3z"/><path fill="color-mix(in srgb, var(--go) 80%, black)" d="M294.6,117.8L240.0,145.1L240.0,176.6L294.6,149.3z"/><path fill="#fff" d="M315.6,143.0L366.0,168.2L311.4,195.5L261.0,170.3z"/><path fill="color-mix(in srgb, var(--bg) 62%, white)" d="M261.0,170.3L311.4,195.5L311.4,212.3L261.0,187.1z"/><path fill="color-mix(in srgb, var(--bg) 88%, white)" d="M366.0,168.2L311.4,195.5L311.4,212.3L366.0,185.0z"/><path fill="#fff" d="M80.4,94.7L143.4,126.2L93.0,151.4L30.0,119.9z"/><path fill="color-mix(in srgb, var(--bg) 62%, white)" d="M30.0,119.9L93.0,151.4L93.0,174.5L30.0,143.0z"/><path fill="color-mix(in srgb, var(--bg) 88%, white)" d="M143.4,126.2L93.0,151.4L93.0,174.5L143.4,149.3z"/><path fill="#fff" d="M164.4,145.1L219.0,172.4L168.6,197.6L114.0,170.3z"/><path fill="color-mix(in srgb, var(--bg) 62%, white)" d="M114.0,170.3L168.6,197.6L168.6,212.3L114.0,185.0z"/><path fill="color-mix(in srgb, var(--bg) 88%, white)" d="M219.0,172.4L168.6,197.6L168.6,212.3L219.0,187.1z"/><path fill="#fff" d="M240.0,170.3L290.4,195.5L240.0,220.7L189.6,195.5z"/><path fill="color-mix(in srgb, var(--bg) 62%, white)" d="M189.6,195.5L240.0,220.7L240.0,248.0L189.6,222.8z"/><path fill="color-mix(in srgb, var(--bg) 88%, white)" d="M290.4,195.5L240.0,220.7L240.0,248.0L290.4,222.8z"/><g transform="translate(240.0 117.8)"><ellipse rx="13" ry="6" opacity=".3"/><path class="pin" d="M0-58c-15 0-26 11-26 25C-26-14 0 0 0 0s26-14 26-33c0-14-11-25-26-25zm0 16a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"/></g></svg><p class="lead">Your clinic address and a landmark, Indirapuram, Ghaziabad.</p><button class="btn line" data-say="On your website, this opens your clinic in Google Maps.">Get directions</button></div>
   </section>
   <section class="visit">
     <div><h2>Your doctor</h2><div class="slot"><svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="40" r="19"/><path d="M14 104c2-26 17-38 38-38s36 12 38 38z"/></svg><p><b>Dr. Your Name</b>Your photo, degree, registration number and years of experience go here.</p></div></div>
@@ -60,9 +65,10 @@
   <section><h2>Common questions</h2><details><summary>How many sessions will I need?</summary><p>It depends on the problem. You get a plan and a number after the first assessment.</p></details><details><summary>What should I bring?</summary><p>Loose clothes, plus any X-ray, MRI or prescription you have.</p></details><details><summary>Do you visit at home?</summary><p>Yes. Choose Home visit when you book and share your address on WhatsApp.</p></details></section>
 </main>
 <footer><p>This is a sample. The name, prices and timings are made up.</p><a class="btn" href="https://wa.me/916287007619?text=Hi%20Saquelain%2C%20I%20saw%20the%20sample%20physiotherapy%20clinic%20website.%20I%20want%20one%20for%20my%20clinic."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-3.900A8 8 0 1 1 8.200 19zM9 10.500c.5 2 2 3.500 4.500 4.500l1.300-1.300"/></svg>Get one for your clinic</a><p>Made by <a href="../../../">Saquelain Mokhtar</a></p></footer>
-<div class="bar"><button class="btn line" data-say="On your website, this button calls your clinic."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l1.500 4.500L8.500 9a12 12 0 0 0 6.500 6.500l1.500-2L21 15v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg>Call</button><a class="btn" href="#book">Book a visit</a></div>
+<div class="bar"><button class="btn line" aria-label="Call" data-say="On your website, this button calls your clinic."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l1.500 4.500L8.500 9a12 12 0 0 0 6.500 6.500l1.500-2L21 15v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg></button><p><b id="bar-name">First assessment</b><span id="bar-price">₹500</span></p><a class="btn" href="#book">Book</a></div>
 <p class="toast" id="toast" role="status"></p>
-<script>window.hours = {"0":[[10,13]],"1":[[10,14],[17,21]],"2":[[10,14],[17,21]],"3":[[10,14],[17,21]],"4":[[10,14],[17,21]],"5":[[10,14],[17,21]],"6":[[10,14],[17,21]]};</script>
+<script>window.hours = {"0":[[10,13]],"1":[[10,14],[17,21]],"2":[[10,14],[17,21]],"3":[[10,14],[17,21]],"4":[[10,14],[17,21]],"5":[[10,14],[17,21]],"6":[[10,14],[17,21]]}; window.treatments = [["First assessment","45 minutes, with a written plan","₹500","We check how you move and look for the cause."],["Back and neck pain","Per session","₹500","Guided bending and strengthening exercises."],["Knee and shoulder pain","Per session","₹500","Exercises to bring back strength and movement."],["After surgery or fracture","Per session","₹600","Safe steps to recover after a cast or operation."],["Sports injury","Per session","₹600","Get back to running and playing, step by step."],["Home visit","Within Indirapuram","₹800","The same session, done at your home."]];</script>
 <script src="../app.js"></script>
+<script type="module" src="../stage.js"></script>
 </body>
 </html>
