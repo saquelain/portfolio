@@ -1,4 +1,7 @@
 const $ = (s) => document.querySelector(s), names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+// "?for=Clinic Name" shows a clinic its own name on the sample.
+const guest = (new URLSearchParams(location.search).get("for") || "").replace(/[^\p{L}\p{M}\p{N} .&'()-]/gu, "").trim().slice(0, 40);
+if (guest) { $("header b").textContent = guest; document.title = `${guest}, sample website`; $(".sample").firstChild.textContent = `Sample for ${guest}. `; $(".sample a").textContent = "Get yours"; }
 // Everything runs on India time, whatever the visitor's phone is set to.
 const now = () => new Date(Date.now() + 330 * 60000), at = (h) => `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`;
 const clock = () => { const t = now(); return { day: t.getUTCDay(), h: t.getUTCHours() + t.getUTCMinutes() / 60 }; };

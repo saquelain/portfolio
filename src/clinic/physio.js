@@ -19,7 +19,7 @@ export default async function physio(accent) {
   const root = group(figure), brass = metal(0xc79a5b, 0.24);
 
   const ring = mesh(new THREE.TorusGeometry(1.42, 0.012, 12, 160), brass); ring.rotation.x = Math.PI / 2; root.add(ring);
-  const H = -3.26, line = (a, b) => mesh(tube([a, b], 0.016, 2), brass), house = group(line([-1.55, H, -0.7], [-1.55, 2.65, -0.7]), line([1.55, H, -0.7], [1.55, 2.65, -0.7]), line([-1.55, 2.65, -0.7], [0, 3.85, -0.7]), line([1.55, 2.65, -0.7], [0, 3.85, -0.7]), line([-1.55, H, -0.7], [1.55, H, -0.7])); root.add(house);
+  const H = -3.26, line = (a, b) => mesh(tube([a, b], 0.016, 2), brass), house = group(line([-1.55, H, -0.7], [-1.55, 2.65, -0.7]), line([1.55, H, -0.7], [1.55, 2.65, -0.7]), line([-1.55, 2.65, -0.7], [0, 3.85, -0.7]), line([1.55, 2.65, -0.7], [0, 3.85, -0.7]), line([-1.55, H, -0.7], [1.55, H, -0.7])); house.scale.y = 0.001; house.visible = false; root.add(house);
   // A slim knee brace: two cuffs, side bars and hinges.
   const cuff = (r, y, z) => { const c = mesh(new THREE.CylinderGeometry(r, r * 0.95, 0.11, 64, 1, true), mat(0x23282a, { roughness: 0.55, side: THREE.DoubleSide }), 0, y, z), a = mesh(new THREE.TorusGeometry(r * 1.005, 0.009, 10, 64), brass, 0, y + 0.055, z), b = mesh(new THREE.TorusGeometry(r * 0.955, 0.009, 10, 64), brass, 0, y - 0.055, z); a.rotation.x = b.rotation.x = Math.PI / 2; return group(c, a, b); };
   const bars = (y0, y1, r0, r1, z) => group(...[-1, 1].map((s) => mesh(tube([[s * r0, y0, z], [s * (r0 + r1) * 0.5, (y0 + y1) / 2, z * 0.5], [s * r1, y1, 0.02]], 0.017, 20), brass)));

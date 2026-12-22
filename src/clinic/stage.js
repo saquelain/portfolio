@@ -32,7 +32,8 @@ async function start() {
 
   const p = new THREE.Vector3(); let last = 0, running = false, time = 0, slow = 0, shots = 0, arm = 34;
   function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; time += dt;
+    // After a slow frame the browser can report a time before the last one, so never step backwards.
+    const dt = clamp((now - last) / 1000, 0.001, 0.05); last = now; time += dt;
     if (!down && Math.abs(spinV) > 0.0005 && !calm) { goal += spinV; spinV *= 0.94; }
     yaw = ease(yaw, goal, down ? 30 : 2.6, dt); lean = ease(lean, leanGoal, 6, dt); model.update(time, dt); zoom = ease(zoom, model.zoom || 1, 2.6, dt);
     spin.rotation.y = yaw + (calm ? 0 : 0.09 * Math.sin(time * 0.32) + px * 0.16); tilt.rotation.x = model.tilt + lean + (calm ? 0 : py * 0.06);
@@ -44,7 +45,7 @@ async function start() {
   const tick = (now) => { if (!seen || document.hidden) { running = false; return; } if (shots < 90) { slow += now - last > 30 ? 1 : 0; if (++shots === 90 && slow > 45) { ratio = 1; size(); } } frame(now); requestAnimationFrame(tick); };
   function loop() { if (!running && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
   document.addEventListener("visibilitychange", loop);
-  window.model3d = { treat(i) { model.treat(i); face(); }, where(l) { model.where(l); face(); }, still(t) { seen = false; for (let i = 0; i < 200; i++) { time = t - 200 / 60 + i / 60; model.update(time, 1 / 60); } yaw = goal; lean = 0; zoom = model.zoom || 1; frame(last + 16); } };
+  window.model3d = { get turn() { return yaw - goal; }, treat(i) { model.treat(i); face(); }, where(l) { model.where(l); face(); }, still(t) { seen = false; for (let i = 0; i < 200; i++) { time = t - 200 / 60 + i / 60; model.update(time, 1 / 60); } yaw = goal; lean = 0; zoom = model.zoom || 1; frame(last + 16); } };
   frame(performance.now()); loop(); box.classList.add("live"); box.dispatchEvent(new Event("ready"));
 }
 start().catch((e) => { console.warn(e); box.classList.add("flat"); });
