@@ -2,8 +2,22 @@ const $ = (s) => document.querySelector(s), names = ["Sunday", "Monday", "Tuesda
 // "?for=Clinic Name" shows a clinic its own name on the sample.
 const guest = (new URLSearchParams(location.search).get("for") || "").replace(/[^\p{L}\p{M}\p{N} .&'()-]/gu, "").trim().slice(0, 40);
 if (guest) { $("header b").textContent = guest; document.title = `${guest}, sample website`; $(".sample").firstChild.textContent = `Sample for ${guest}. `; $(".sample a").textContent = "Get yours"; }
-// Everything runs on India time, whatever the visitor's phone is set to.
-const now = () => new Date(Date.now() + 330 * 60000), at = (h) => `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`;
+// "&in=dubai" shows local prices, city and time to a clinic abroad. Prices are made up, like the rest of the sample.
+const uae = { gmt: 240, locale: "en-GB", money: "AED ", dental: [100, 200, 300, 900, 1200, 150], physio: [200, 200, 200, 250, 250, 350], skin: [200, 300, 250, 450, 500, 300] };
+const usa = { gmt: -360, locale: "en-US", money: "$", dental: [75, 120, 180, 900, 1100, 100], physio: [90, 90, 90, 110, 110, 140], skin: [90, 120, 120, 150, 200, 130], week: [[9, 17]], send: "Send booking", sent: "On your website, this sends the booking to your clinic." };
+const place = { __proto__: null, dubai: { ...uae, city: "Dubai" }, sharjah: { ...uae, city: "Sharjah" }, houston: { ...usa, city: "Houston" } }[new URLSearchParams(location.search).get("in")] || { gmt: 330, locale: "en-IN" };
+if (place.city) {
+  treatments.forEach((t, i) => {
+    t[1] = t[1].replace("Indirapuram", place.city); t[2] = place.money + place[$("#stage").dataset.kind][i].toLocaleString("en-US");
+    $(`[data-treat="${i}"] em`).textContent = t[2]; const row = $(`.prices li:nth-child(${i + 1})`); row.querySelector("em").textContent = t[2]; row.querySelector("small").textContent = t[1];
+  });
+  $("#info-price").textContent = $("#bar-price").textContent = treatments[0][2];
+  $(".visit .lead").textContent = `Your clinic address and a landmark, ${place.city}.`;
+  if (place.week) for (const d of [1, 2, 3, 4, 5, 6]) hours[d] = place.week;
+  if (place.send) $("#form .btn").lastChild.textContent = place.send;
+}
+// Everything runs on the clinic's own time, whatever the visitor's phone is set to.
+const now = () => new Date(Date.now() + place.gmt * 60000), at = (h) => `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`;
 const clock = () => { const t = now(); return { day: t.getUTCDay(), h: t.getUTCHours() + t.getUTCMinutes() / 60 }; };
 
 function status() {
@@ -20,14 +34,14 @@ let day = days[0], time = slots(day)[0];
 const chips = (list, on, text) => list.map((v) => `<button type="button" data-v="${v}" aria-pressed="${v === on}">${text(v)}</button>`).join("");
 function draw() {
   $("#days").innerHTML = chips(days, day, label); $("#times").innerHTML = chips(slots(day), time, at);
-  const f = $("#form"), date = new Date(now().getTime() + day * 864e5).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
+  const f = $("#form"), date = new Date(now().getTime() + day * 864e5).toLocaleDateString(place.locale, { day: "numeric", month: "short", timeZone: "UTC" });
   $("#msg").textContent = `New booking\n\nName: ${f.name.value.trim() || "Your name"}\nFor: ${f.what.value}\n${f.where.value ? `Where: ${f.where.value}\n` : ""}When: ${label(day)}, ${date}, ${at(time)}\n\nPlease confirm.`;
 }
 const refocus = (box, v) => $(`${box} [data-v="${v}"]`).focus({ preventScroll: true });
 $("#days").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; day = +b.dataset.v; if (!slots(day).includes(time)) time = slots(day)[0]; draw(); refocus("#days", day); };
 $("#times").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; time = +b.dataset.v; draw(); refocus("#times", time); };
 $("#form").oninput = (e) => { draw(); if (e.target.name === "where") window.model3d?.where(e.target.value); };
-$("#form").onsubmit = (e) => { e.preventDefault(); say("On your website, this opens WhatsApp with the message ready to send."); };
+$("#form").onsubmit = (e) => { e.preventDefault(); say(place.sent || "On your website, this opens WhatsApp with the message ready to send."); };
 
 let timer; function say(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(timer); timer = setTimeout(() => el.classList.remove("on"), 3500); }
 document.addEventListener("click", (e) => {
