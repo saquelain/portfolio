@@ -11,6 +11,8 @@ Everything you see lives in **`js/content.js`**: name, headline, services, proje
 
 **Add your 3D model:** put the `.glb` in `assets/models/` and set `model.src`. The particles form your model's shape, then the real model fades in and plays its animation. Extra animation files go in `model.animations`. They must use the same skeleton, as Mixamo exports do. If there are two or more clips, a button lets visitors switch between them. Draco-compressed GLBs work too.
 
+**Change the link preview or icon:** the picture people see when the link is shared (WhatsApp, X, LinkedIn) is `assets/share/portfolio.jpg` (1200×630, under 300 KB). Its title and text are the `og:` and `twitter:` tags at the top of `index.html`. After changing the picture, give it a new file name in those tags, because apps remember the old one. The tab icon is `favicon.ico` and `assets/icons/`.
+
 ## Preview locally
 The page uses JavaScript modules, so it needs a local server; opening the file directly won't work:
 ```
